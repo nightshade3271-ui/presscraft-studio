@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PressCraft Publishing Studio — EPUB 3 &amp; Interactive 3D Book Studio</title>
+  <meta name="description" content="Turn any Word doc, PDF, or Markdown manuscript into a KDP-ready EPUB 3 and interactive 3D page-turning HTML book—all in your browser with zero monthly fees." />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #010e30;
+      --navy-deep: #010921;
+      --navy-card: #061848;
+      --navy-elevated: #0c2360;
+      --gold: #f9e48f;
+      --gold-deep: #d4b04c;
+      --gold-border: rgba(249, 228, 143, 0.38);
+      --border: #152d6b;
+      --text: #f8fafc;
+      --muted: #a6b4cf;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #091f5c 0%, var(--navy) 45%, var(--navy-deep) 100%);
+      background-color: var(--navy-deep);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(1, 14, 48, 0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1160px; margin: 0 auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 38px; height: 38px; object-fit: contain; }
+    .brand-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem; color: #fff; line-height: 1.1; }
+    .brand-sub { display: block; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link { text-decoration: none; color: var(--muted); font-size: 0.88rem; font-weight: 600; padding: 7px 12px; border-radius: 8px; }
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.06); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; font-weight: 700; font-size: 0.92rem; padding: 11px 20px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--navy-card); color: #fff; text-decoration: none; cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, filter 0.15s;
+    }
+    .btn:hover { border-color: var(--gold-border); transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: var(--navy); border: 1px solid rgba(255,255,255,0.25); font-weight: 800;
+      box-shadow: 0 6px 22px rgba(249, 228, 143, 0.22);
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding: 42px 0 32px; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); background: rgba(249, 228, 143, 0.1);
+      border: 1px solid var(--gold-border); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif; font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 18px;
+    }
+    h1 span { color: var(--gold); }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 600px; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 0.86rem; color: #dbeafe; }
+    .hero-pills strong { color: var(--gold); }
+
+    .emblem-card {
+      background: linear-gradient(155deg, #fdfbf5 0%, #f5efdd 100%);
+      border: 2px solid var(--gold-border);
+      border-radius: 22px; padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .emblem-card img { width: 100%; max-width: 310px; height: auto; margin: 0 auto 14px; display: block; }
+    .emblem-caption {
+      color: var(--navy); font-size: 0.85rem; font-weight: 700;
+      border-top: 1px solid rgba(1, 14, 48, 0.12); padding-top: 12px;
+    }
+
+    /* Sections */
+    .section { padding: 54px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .sec-tag { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .section h2 { font-family: 'Outfit', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); max-width: 700px; margin-bottom: 28px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .feat-card {
+      background: var(--navy-card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .feat-icon { font-size: 1.5rem; margin-bottom: 10px; display: block; }
+    .feat-card h3 { font-family: 'Outfit', sans-serif; font-size: 1.08rem; margin-bottom: 6px; color: var(--gold); }
+    .feat-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Comparison table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--navy-card); }
+    table.cmp { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    table.cmp th, table.cmp td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    table.cmp th { background: var(--navy); color: var(--muted); font-family: 'Outfit', sans-serif; }
+    table.cmp th.col-pc, table.cmp td.col-pc {
+      background: rgba(249, 228, 143, 0.08); border-left: 1px solid var(--gold-border); border-right: 1px solid var(--gold-border);
+    }
+    table.cmp th.col-pc { color: var(--gold); }
+    .good { color: var(--emerald); font-weight: 700; }
+    .bad { color: #fca5a5; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
+      max-width: 1040px; margin: 0 auto; align-items: stretch;
+    }
+    @media (max-width: 860px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .price-box {
+      background: linear-gradient(155deg, rgba(249, 228, 143, 0.1), var(--navy-card));
+      border: 2px solid var(--gold-border); border-radius: 22px; padding: 30px 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .price-box.bundle {
+      background: linear-gradient(155deg, rgba(52, 211, 153, 0.12), var(--navy-card));
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald) 0%, #10b981 100%);
+      color: var(--navy); border: 1px solid rgba(255,255,255,0.25); font-weight: 800;
+      box-shadow: 0 6px 22px rgba(52, 211, 153, 0.22);
+    }
+    .btn-emerald:hover { filter: brightness(1.06); }
+    .price-num { font-family: 'Outfit', sans-serif; font-size: 3rem; font-weight: 800; color: var(--gold); line-height: 1; }
+    .price-num small { font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+    .price-list { list-style: none; display: grid; gap: 8px; margin-top: 14px; font-size: 0.92rem; color: #e2e8f0; }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item { background: var(--navy-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .faq-item h4 { color: var(--gold); margin-bottom: 6px; font-size: 0.98rem; }
+    .faq-item p { font-size: 0.88rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 46px;
+      color: var(--muted); font-size: 0.84rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <img src="/assets/presscraft-icon.png" alt="PressCraft Publishing Studio" />
+        <div>
+          <span class="brand-title">PressCraft</span>
+          <span class="brand-sub">Publishing Studio</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#compare" class="nav-link">Compare</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="/studio" class="btn btn-gold" style="padding:8px 16px;font-size:0.86rem;">Launch Studio →</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">✦ Browser-Based Book &amp; 3D Publishing Suite</div>
+        <h1>Turn Any Manuscript Into a <span>KDP EPUB 3 &amp; 3D Interactive Book</span> — Without Monthly Fees.</h1>
+        <p>
+          Drop in a Word doc, PDF, Markdown, or text file. Edit chapters with live Kindle, iPad, and Mobile previews, design a 1600×2400 cover, pass KDP pre-flight checks, and export standalone offline 3D HTML books + EPUB 3 files you own outright.
+        </p>
+        <div class="hero-cta">
+          <a href="https://www.jvzoo.com/b/0/469805/10" target="_blank" rel="nofollow"><img src="https://i.jvzoo.com/0/469805/10" alt="PressCraft Publishing Studio One-Time License (EPUB 3 & 3D Interactive Book Suite)" border="0" /></a>
+          <a href="/studio" class="btn">Try Live Preview Free</a>
+        </div>
+        <div class="hero-pills">
+          <span>✓ <strong>100% Local in Browser</strong> (Mac, Windows, Chromebook)</span>
+          <span>✓ <strong>Own Every File Outright</strong> (No Hosting Lock-In)</span>
+          <span>✓ <strong>Built-In PLR &amp; License Matrix</strong></span>
+        </div>
+      </div>
+
+      <div class="emblem-card">
+        <img src="/assets/presscraft-logo.png" alt="PressCraft Publishing Studio Logo" />
+        <div class="emblem-caption">
+          Write · Format · Cover Studio · Live Kindle Preview · 3D Flipbook &amp; EPUB 3 Export
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="sec-tag">Everything Inside One Studio</div>
+      <h2>Built for Authors, Coaches, Agencies &amp; Digital Publishers</h2>
+      <p class="sec-sub">Stop paying $85/month to rent a PDF flipbook viewer—or juggling Word, Canva, and Mac-only formatters.</p>
+
+      <div class="grid-3">
+        <div class="feat-card">
+          <span class="feat-icon">📥</span>
+          <h3>Smart Multi-Format Importer</h3>
+          <p>Drop in <code>.docx</code>, <code>.pdf</code>, <code>.md</code>, <code>.txt</code>, or image plates with 4 chapter auto-detection modes and automatic hyperlinked Table of Contents generation.</p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">📱</span>
+          <h3>Live Kindle, iPad &amp; Mobile Preview</h3>
+          <p>See every chapter exactly as readers do on Kindle Paperwhite, tablet, and phone—switch between Bookerly, Georgia, and sans-serif presets with real-time theme previews.</p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">📖</span>
+          <h3>Standalone 3D HTML + Hosted ZIP</h3>
+          <p>Export a single zero-dependency 3D page-turning HTML book (with Paper, Sepia, and Night modes + video embeds), or a lightweight web ZIP for any host.</p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">📦</span>
+          <h3>Valid KDP-Ready EPUB 3 + Pre-Flight</h3>
+          <p>Compile clean EPUB 3 packages with valid NCX/OPF structure, drop caps, callout boxes, and run a built-in KDP Check before uploading to Amazon, Apple Books, or Kobo.</p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">🎨</span>
+          <h3>Built-In Cover Studio</h3>
+          <p>Generate or upload 1600×2400 KDP-ready covers with clean metadata stripping right inside the left sidebar—no external design suite required.</p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">🏷️</span>
+          <h3>License Matrix &amp; PLR Rebrand Studio</h3>
+          <p>Auto-insert Personal, RR, MRR, or PLR License Certificate pages—and unlock a built-in Rebrand Studio inside PLR 3D books so buyers can swap in their own logo &amp; colors.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="sec-tag">Why Publishers Switch</div>
+      <h2>PressCraft vs. Monthly Flipbooks &amp; Desktop Formatters</h2>
+      <p class="sec-sub">One browser studio replaces expensive recurring subscriptions and OS-locked desktop apps.</p>
+
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="col-pc">✦ PressCraft Publishing Studio</th>
+              <th>Flipsnack</th>
+              <th>Vellum</th>
+              <th>Atticus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Price</strong></td>
+              <td class="col-pc"><span class="good">$67 One-Time</span></td>
+              <td><span class="bad">$85/mo ($1,020/yr)</span></td>
+              <td>$249.99 One-Time</td>
+              <td>$147 One-Time</td>
+            </tr>
+            <tr>
+              <td><strong>Runs On</strong></td>
+              <td class="col-pc"><span class="good">Mac, Windows &amp; Chromebook (Browser)</span></td>
+              <td>Web</td>
+              <td><span class="bad">Mac Only</span></td>
+              <td>Web / Desktop</td>
+            </tr>
+            <tr>
+              <td><strong>3D Interactive HTML Books</strong></td>
+              <td class="col-pc"><span class="good">✓ Standalone Files You Own Forever</span></td>
+              <td>Hosted Only (Cancel = Goes Dark)</td>
+              <td><span class="bad">✗ None</span></td>
+              <td><span class="bad">✗ None</span></td>
+            </tr>
+            <tr>
+              <td><strong>KDP EPUB 3 Export</strong></td>
+              <td class="col-pc"><span class="good">✓ With Pre-Flight Check</span></td>
+              <td><span class="bad">✗ None</span></td>
+              <td>✓ Yes</td>
+              <td>✓ Yes</td>
+            </tr>
+            <tr>
+              <td><strong>Custom Brand, Watermarks &amp; PLR Studio</strong></td>
+              <td class="col-pc"><span class="good">✓ Built-In</span></td>
+              <td>Paid Higher Tiers</td>
+              <td><span class="bad">✗ None</span></td>
+              <td><span class="bad">✗ None</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="sec-tag">One-Time Purchase — No Monthly Fees</div>
+      <div class="pricing-grid">
+        <div class="price-box">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;">One-Time Access · Zero Monthly Fees</span>
+            <div class="price-num">$67 <small>one-time · no monthly fees</small></div>
+            <p style="color:var(--muted);font-size:0.92rem;margin-top:10px;">
+              Unlimited books, unlimited exports, and zero monthly fees. Pay once and own it — no subscriptions, no recurring charges.
+            </p>
+            <ul class="price-list">
+              <li>✓ Unlimited KDP EPUB 3 &amp; 3D HTML Flipbook exports</li>
+              <li>✓ Hosted Web-Ready ZIP &amp; Standalone single-file HTML</li>
+              <li>✓ Built-in Cover Studio &amp; Custom Brand/Watermark defaults</li>
+              <li>✓ Personal, RR, MRR &amp; PLR License Matrix + Rebrand Studio</li>
+              <li>✓ 100% private client-side manuscript processing</li>
+            </ul>
+          </div>
+          <div style="background:var(--navy-deep);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;">
+            <div style="font-weight:800;font-size:1.05rem;color:var(--gold);margin-bottom:6px;">Ready to Publish?</div>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Instant license key delivered on checkout and emailed to your inbox.</p>
+            <a href="https://www.jvzoo.com/b/0/469805/10" target="_blank" rel="nofollow"><img src="https://i.jvzoo.com/0/469805/10" alt="PressCraft Publishing Studio One-Time License (EPUB 3 & 3D Interactive Book Suite)" border="0" /></a>
+            <a href="/studio?unlock=1" class="btn" style="width:100%;font-size:0.84rem;">Already Have a License Key? Enter Key →</a>
+            <div style="margin-top:10px;font-size:0.78rem;color:var(--muted);">
+              Or <a href="/studio" style="color:var(--gold);">launch Preview Mode</a> first
+            </div>
+          </div>
+        </div>
+
+        <div class="price-box bundle">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px;color:var(--emerald);background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.4);">Creator Suite Bundle · Save $14 ($134 Value)</span>
+            <div class="price-num" style="color:var(--emerald);">$120 <small>one-time · no monthly fees</small></div>
+            <p style="color:var(--muted);font-size:0.92rem;margin-top:10px;">
+              Get both <strong>PressCraft Publishing Studio</strong> ($67) and <strong>NicheCraft Studio</strong> ($67) in a single one-time bundle—research, write, build interactive HTML toolkits, and publish KDP EPUB 3 + 3D Flipbooks.
+            </p>
+            <ul class="price-list">
+              <li>✓ Full <strong>PressCraft Publishing Studio</strong> one-time license</li>
+              <li>✓ Full <strong>NicheCraft Studio</strong> one-time license (Trend Radar, AI Writer &amp; HTML Toolkit Builder)</li>
+              <li>✓ Seamless 1-click <code>.md</code> bridge from NicheCraft straight into PressCraft</li>
+              <li>✓ Instant permanent license keys minted for both studios</li>
+              <li>✓ Zero monthly fees or subscriptions on either platform</li>
+            </ul>
+          </div>
+          <div style="background:var(--navy-deep);border:1px solid rgba(52,211,153,0.35);border-radius:16px;padding:20px;text-align:center;">
+            <div style="font-weight:800;font-size:1.05rem;color:var(--emerald);margin-bottom:6px;">Complete Publishing Pipeline</div>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Both permanent keys unlocked immediately on checkout.</p>
+            <a href="https://www.jvzoo.com/b/0/469805/10" target="_blank" rel="nofollow"><img src="https://i.jvzoo.com/0/469805/10" alt="PressCraft Publishing Studio One-Time License (EPUB 3 & 3D Interactive Book Suite)" border="0" /></a>
+            <a href="https://nichecraft.site" target="_blank" rel="noopener" class="btn" style="width:100%;font-size:0.84rem;">Explore NicheCraft Studio →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="sec-tag">FAQ</div>
+      <h2>Common Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Do you store or train on my manuscripts?</h4>
+          <p>Never. All importing, formatting, cover generation, EPUB 3 compiling, and 3D HTML export happens 100% locally inside your browser. Your files never touch our servers.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What happens to my 3D books if I stop using PressCraft?</h4>
+          <p>Nothing happens—they stay yours. Every exported 3D flipbook is a self-contained HTML file (or clean static folder) with zero subscription dependency.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I use my own logo and colors?</h4>
+          <p>Yes! Upload your own studio brand logo, save it as your default across books, pick any accent hex color, and customize watermarks or title monograms.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How do I receive and activate my license key?</h4>
+          <p>Right after JVZoo checkout, your PressCraft license key is delivered on the thank-you page and also emailed to you with a 1-click unlock link.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap" aria-label="Disclaimer" style="margin-top:32px;margin-bottom:24px;padding:22px 24px;background:var(--navy-card);border:1px solid var(--border);border-radius:14px;color:#e2e8f0;font-size:0.95rem;line-height:1.65;">
+      <p style="margin:0 0 14px 0;"><strong>Earnings Disclaimer:</strong> This product does not guarantee any specific income or results. Any examples of earnings or success mentioned are exceptional and do not represent typical results. Individual results will vary based on effort, skill, and other factors. Please review the FTC guidelines on earnings claims: <a href="https://www.ftc.gov/sites/default/files/attachments/press-releases/ftc-staff-revises-online-advertising-disclosure-guidelines/130312dotcomdisclosures.pdf" target="_blank" rel="noopener" style="color:var(--gold);">FTC .com Disclosures</a>.</p>
+      <p style="margin:0 0 14px 0;"><strong>Full Access License Terms:</strong> This is a one-time purchase for full access with no monthly payments. You receive access and updates for as long as the product is actively maintained and supported.</p>
+      <p style="margin:0 0 14px 0;"><strong>Disclaimer:</strong> This website is not affiliated with Facebook or any of its associated entities. All content is protected by copyright law. Unauthorized copying or redistribution is prohibited.</p>
+      <p style="margin:0;">JVZoo serves as the retailer for the products featured on this site. JVZoo® is a registered trademark of BBC Systems Inc., a Florida corporation located at 1809 E. Broadway Street, Suite 125, Oviedo, FL 32765, USA, and is used with permission. The role of JVZoo as a retailer does not constitute an endorsement, approval, or review of these products or any claims, statements, or opinions used in their promotion.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>© <span id="yr"></span> PressCraft Publishing Studio (MorningPath Press) · Support: support@7layer.studio</div>
+    <div style="display:flex;gap:16px;">
+      <a href="/studio">Open Studio</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+    </div>
+  </footer>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+

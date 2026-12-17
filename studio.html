@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PressCraft Publishing Studio — EPUB 3 &amp; 3D Interactive Book Studio</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+
+  <!-- Google Fonts for Studio & Typography Rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Studio CSS -->
+  <link rel="stylesheet" href="css/studio.css" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <!-- ========================================================================
+       Top Navigation Bar
+       ======================================================================== -->
+  <header class="studio-header">
+    <div class="brand-section">
+      <div class="brand-logo-icon" title="PressCraft Publishing Studio"><img src="/assets/presscraft-icon.png" alt="PressCraft Publishing Studio" /></div>
+      <div class="brand-titles">
+        <div class="brand-title">
+          PressCraft <span class="brand-badge">PUBLISHING STUDIO</span>
+          <span id="pcLicenseBadge" style="font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(249,228,143,0.1);color:#f9e48f;border:1px solid rgba(249,228,143,0.3);cursor:pointer;margin-left:4px;" title="Manage Studio License">🔒 Preview</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-center-info">
+      <div class="book-title-pill" id="headerBookTitle">The Clockwork Cartographer</div>
+      <div class="book-stats-pill" id="headerBookStats">
+        <span>0 words</span> · <span>0 chapters</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Start New Book Button -->
+      <button class="btn btn-gold" id="openNewBookModalBtn" title="Start a brand new book with your own title and author">
+        <span>✨ + New Book</span>
+      </button>
+
+      <!-- Import Document -->
+      <button class="btn btn-secondary" id="openImportBtn" title="Import Word (.docx), PDF (.pdf), Images (.png/.jpg), Markdown (.md), or Text (.txt)">
+        <span>📥 Import</span>
+      </button>
+
+      <!-- Sample Manuscripts -->
+      <div style="position: relative; display: inline-block;">
+        <button class="btn btn-secondary" id="sampleDropdownBtn" title="Load sample manuscripts">
+          <span>📚 Samples ▾</span>
+        </button>
+        <div id="sampleDropdownMenu" class="hidden" style="position: absolute; right: 0; top: 110%; background: var(--bg-surface-elevated); border: 1px solid var(--border-focus); border-radius: var(--radius-sm); box-shadow: var(--shadow-elevated); min-width: 190px; z-index: 100; padding: 4px 0;">
+          <button class="btn" style="width: 100%; text-align: left; justify-content: flex-start; padding: 8px 12px;" id="loadFictionSampleBtn">
+            📖 Fiction (Fantasy Novel)
+          </button>
+          <button class="btn" style="width: 100%; text-align: left; justify-content: flex-start; padding: 8px 12px;" id="loadNonFictionSampleBtn">
+            🧠 Non-Fiction (Guide)
+          </button>
+        </div>
+      </div>
+
+      <!-- Pre-Flight KDP Validator -->
+      <button class="btn btn-success" id="openPreflightBtn" title="Inspect KDP & EPUB 3 Readiness">
+        <span>✓ KDP Check</span>
+      </button>
+
+      <!-- Export Interactive 3D HTML Book (Standalone or Web-Ready .zip) -->
+      <div style="position: relative; display: inline-block;">
+        <button class="btn btn-gold" id="exportHtmlBookBtn" title="Export 3D Page-Turning Flipbook — Standalone .html file or Web-Ready .zip package" style="background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; border-color: #38bdf8;">
+          <span>📖 Export 3D Flipbook ▾</span>
+        </button>
+        <div id="flipbookExportMenu" class="hidden" style="position: absolute; right: 0; top: 110%; background: var(--bg-surface-elevated); border: 1px solid #38bdf8; border-radius: var(--radius-sm); box-shadow: var(--shadow-elevated); min-width: 285px; z-index: 120; padding: 6px 0;">
+          <button class="btn" style="width: 100%; text-align: left; justify-content: flex-start; padding: 9px 14px; flex-direction: column; align-items: flex-start; gap: 2px;" id="exportFlipbookStandaloneBtn">
+            <span style="font-weight: 700; color: #f8fafc;">📄 Standalone Single File (.html)</span>
+            <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 400;">Zero-setup single file · C2PA bloat stripped</span>
+          </button>
+          <button class="btn" style="width: 100%; text-align: left; justify-content: flex-start; padding: 9px 14px; flex-direction: column; align-items: flex-start; gap: 2px; border-top: 1px solid rgba(255,255,255,0.08);" id="exportFlipbookHostedZipBtn">
+            <span style="font-weight: 700; color: #38bdf8;">🌐 Web-Ready Package (.zip)</span>
+            <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 400;">Self-contained folder ready for Vercel, Netlify, Cloudflare Pages, or any web host</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Export EPUB 3 -->
+      <button class="btn btn-gold" id="exportEpubBtn" title="Compile and download valid EPUB 3 file">
+        <span>Export EPUB 3</span>
+      </button>
+
+      <!-- Backup / Restore Project Menu -->
+      <button class="btn btn-secondary btn-icon-only" id="backupProjectBtn" title="Save Project Backup (.json)">
+        💾
+      </button>
+      <button class="btn btn-secondary btn-icon-only" id="loadProjectBtn" title="Restore Project Backup (.json)">
+        📂
+      </button>
+      <input type="file" id="loadProjectFileInput" accept=".json,.presscraft.json" style="display: none;" />
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Main Workspace (3 Columns)
+       ======================================================================== -->
+  <main class="studio-main">
+
+    <!-- 1. LEFT SIDEBAR: Structure & Book Metadata -->
+    <aside class="studio-sidebar">
+      
+      <!-- Book Cover Card -->
+      <div class="book-cover-card">
+        <div class="cover-thumbnail-box" id="sidebarCoverThumb" title="Click to edit or replace cover">
+          <div class="cover-thumbnail-placeholder">Loading...</div>
+        </div>
+        <div class="cover-details-box">
+          <div class="cover-badge" id="sidebarCoverBadge">COVER READY</div>
+          <div class="cover-status-text" id="sidebarCoverDesc">1600 × 2400 · KDP Ideal</div>
+          <div class="cover-btn-row">
+            <button class="btn btn-secondary" style="font-size: 0.72rem; padding: 3px 8px;" id="openCoverStudioBtn">
+              🎨 Cover Studio
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs: Outline vs Metadata -->
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab-btn active" id="tabOutlineBtn">Chapters & Outline</button>
+        <button class="sidebar-tab-btn" id="tabMetaBtn">Book Metadata</button>
+      </div>
+
+      <!-- Panel A: Chapter Tree -->
+      <div class="sidebar-panel" id="panelOutline">
+        <!-- Front Matter -->
+        <div class="tree-section-group" style="position: relative;">
+          <div class="tree-section-header">
+            <span>Front Matter</span>
+            <div style="position: relative; display: inline-block;">
+              <button class="tree-action-btn" id="addFrontmatterBtn" type="button" title="Add Front Matter (Preface, Intro, Prologue, Copyright...)">+ Add ▾</button>
+              <div id="frontmatterAddMenu" class="hidden tree-dropdown-menu">
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="title_page">🏛️ Title Page</button>
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="copyright">⚖️ Copyright Page</button>
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="license">📜 Product License (RR / MRR / PLR)</button>
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="toc">📑 Table of Contents (Hyperlinked)</button>
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="dedication">💝 Dedication</button>
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="epigraph">📜 Epigraph</button>
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="foreword">🪶 Foreword</button>
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="preface">🖋️ Preface</button>
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="prologue">🕯️ Prologue</button>
+                <button class="tree-menu-item" type="button" data-add-type="frontmatter" data-add-subtype="introduction">📝 Introduction</button>
+              </div>
+            </div>
+          </div>
+          <div id="treeFrontmatterList"></div>
+        </div>
+
+        <!-- Manuscript Body -->
+        <div class="tree-section-group" style="position: relative;">
+          <div class="tree-section-header">
+            <span>Manuscript Chapters</span>
+            <div style="display: flex; gap: 4px; position: relative;">
+              <button class="tree-action-btn" id="resequenceBtn" type="button" title="Chapter Numbering Options (Start at 0, 1, Roman, Custom, or Unnumbered)">🔢 # ▾</button>
+              <button class="tree-action-btn" id="addChapterBtn" type="button" title="Add Chapter">+ Ch</button>
+              <div id="chapterNumberingMenu" class="hidden tree-dropdown-menu" style="min-width: 225px;">
+                <button class="tree-menu-item" type="button" data-num-mode="chapter_1">1️⃣ Chapter 1, 2, 3... (Standard)</button>
+                <button class="tree-menu-item" type="button" data-num-mode="chapter_0">0️⃣ Start at Chapter 0 (0, 1, 2...)</button>
+                <button class="tree-menu-item" type="button" data-num-mode="roman">🏛️ Roman (Chapter I, II, III...)</button>
+                <button class="tree-menu-item" type="button" data-num-mode="number_only">🔢 Numbers Only (1, 2, 3...)</button>
+                <button class="tree-menu-item" type="button" data-num-mode="custom_start">🎯 Start at Custom Number...</button>
+                <button class="tree-menu-item" type="button" data-num-mode="unnumbered">🚫 Unnumbered (Clear Labels)</button>
+              </div>
+            </div>
+          </div>
+          <div id="treeBodyList"></div>
+        </div>
+
+        <!-- Back Matter -->
+        <div class="tree-section-group" style="position: relative;">
+          <div class="tree-section-header">
+            <span>Back Matter</span>
+            <div style="position: relative; display: inline-block;">
+              <button class="tree-action-btn" id="addBackmatterBtn" type="button" title="Add Back Matter (Epilogue, Afterword, Conclusion, Author Bio...)">+ Add ▾</button>
+              <div id="backmatterAddMenu" class="hidden tree-dropdown-menu">
+                <button class="tree-menu-item" type="button" data-add-type="backmatter" data-add-subtype="epilogue">🎭 Epilogue</button>
+                <button class="tree-menu-item" type="button" data-add-type="backmatter" data-add-subtype="conclusion">🏁 Conclusion</button>
+                <button class="tree-menu-item" type="button" data-add-type="backmatter" data-add-subtype="afterword">✒️ Afterword</button>
+                <button class="tree-menu-item" type="button" data-add-type="backmatter" data-add-subtype="appendix">📎 Appendix / Notes</button>
+                <button class="tree-menu-item" type="button" data-add-type="backmatter" data-add-subtype="bibliography">📖 Bibliography / Sources</button>
+                <button class="tree-menu-item" type="button" data-add-type="backmatter" data-add-subtype="acknowledgments">🙏 Acknowledgments</button>
+                <button class="tree-menu-item" type="button" data-add-type="backmatter" data-add-subtype="also_by">📚 Also by the Author</button>
+                <button class="tree-menu-item" type="button" data-add-type="backmatter" data-add-subtype="about_author">👤 About the Author</button>
+              </div>
+            </div>
+          </div>
+          <div id="treeBackmatterList"></div>
+        </div>
+
+        <div class="add-chapter-bar" style="flex-direction: column; gap: 0.4rem;">
+          <div class="quick-matter-grid">
+            <button class="btn btn-secondary quick-matter-btn" type="button" onclick="PressCraftApp.addSection('frontmatter', 'preface')" title="Add Preface to Front Matter">🖋️ + Preface</button>
+            <button class="btn btn-secondary quick-matter-btn" type="button" onclick="PressCraftApp.addSection('frontmatter', 'introduction')" title="Add Introduction to Front Matter">📝 + Intro</button>
+            <button class="btn btn-secondary quick-matter-btn" type="button" onclick="PressCraftApp.addSection('frontmatter', 'prologue')" title="Add Prologue to Front Matter">🕯️ + Prologue</button>
+            <button class="btn btn-secondary quick-matter-btn" type="button" onclick="PressCraftApp.addSection('backmatter', 'epilogue')" title="Add Epilogue to Back Matter">🎭 + Epilogue</button>
+          </div>
+          <button class="btn btn-secondary" type="button" style="width: 100%; justify-content: center; border-color: rgba(56, 189, 248, 0.35); color: #38bdf8;" onclick="PressCraftApp.addOrOpenTocSection()" title="Insert or refresh a hyperlinked Table of Contents page inside your book">
+            📑 + Hyperlinked Table of Contents
+          </button>
+          <button class="btn btn-secondary" type="button" style="width: 100%; justify-content: center;" onclick="PressCraftApp.addSection('chapter')">
+            + Add New Chapter
+          </button>
+          <button class="btn btn-gold" id="openAutoSplitBtn" type="button" style="width: 100%; justify-content: center; font-size: 0.76rem; padding: 6px 10px;" title="Auto-split text into chapters OR merge over-split sections back into one">
+            ⚡ Split / Merge Chapters
+          </button>
+          <button class="btn btn-secondary" id="sidebarStartNewBtn" type="button" style="width: 100%; justify-content: center; font-size: 0.76rem; opacity: 0.85;">
+            ✨ Start Brand New Book
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel B: Book Metadata -->
+      <div class="sidebar-panel hidden" id="panelMeta">
+        <div class="meta-field" style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.35); padding: 9px 10px; border-radius: var(--radius-sm);">
+          <label class="meta-label" style="color: #38bdf8;">📜 Digital Product License (Prints in Book)</label>
+          <select class="meta-select" id="metaLicenseType">
+            <option value="none">Standard Copyright (No License Matrix)</option>
+            <option value="personal">🔒 Personal Use Only</option>
+            <option value="rr">💼 Resell Rights (RR)</option>
+            <option value="mrr">🚀 Master Resell Rights (MRR)</option>
+            <option value="plr">🏷️ Private Label Rights (PLR)</option>
+            <option value="plr_pass">🏷️ PLR + Pass Resell Rights Allowed</option>
+          </select>
+          <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; line-height: 1.35;">
+            Automatically inserts &amp; updates an official License Certificate &amp; Rights Matrix page inside your 3D Flipbook &amp; EPUB.
+          </div>
+        </div>
+
+        <div class="meta-field brand-customizer-card">
+          <label class="meta-label" style="color: #fbbf24; display: flex; justify-content: space-between; align-items: center;">
+            <span>🎨 Flipbook Accent Color &amp; Brand Logo</span>
+            <span id="plrUnlockBadge" class="plr-unlock-tag" style="display: none;">PLR Switchable</span>
+          </label>
+          <div class="brand-swatch-row" id="brandColorSwatches">
+            <button type="button" class="brand-swatch-dot" data-color="#f9e48f" style="background: #f9e48f;" title="Champagne Gold"></button>
+            <button type="button" class="brand-swatch-dot" data-color="#f59e0b" style="background: #f59e0b;" title="Amber Gold"></button>
+            <button type="button" class="brand-swatch-dot" data-color="#3b82f6" style="background: #3b82f6;" title="Royal Sapphire"></button>
+            <button type="button" class="brand-swatch-dot" data-color="#10b981" style="background: #10b981;" title="Emerald Sage"></button>
+            <button type="button" class="brand-swatch-dot" data-color="#8b5cf6" style="background: #8b5cf6;" title="Royal Amethyst"></button>
+            <button type="button" class="brand-swatch-dot" data-color="#f43f5e" style="background: #f43f5e;" title="Rose Berry"></button>
+            <button type="button" class="brand-swatch-dot" data-color="#06b6d4" style="background: #06b6d4;" title="Ocean Teal"></button>
+            <button type="button" class="brand-swatch-dot" data-color="#ef4444" style="background: #ef4444;" title="Crimson Ruby"></button>
+            <input type="color" id="metaAccentColorInput" class="brand-color-picker" value="#f9e48f" title="Pick any custom hex color" />
+          </div>
+
+          <div class="brand-logo-box">
+            <div class="brand-logo-preview" id="metaBrandLogoPreview" title="Active logo shown in Top Bar &amp; Inside Front Cover">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="brand-logo-actions">
+              <div id="metaBrandLogoStatus" style="font-size: 0.68rem; font-weight: 600; color: var(--text-secondary);">PressCraft Built-in Logo</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;">
+                <button type="button" class="btn btn-secondary" id="uploadBookLogoBtn" style="font-size: 0.68rem; padding: 2px 7px;" title="Upload a logo for this book (or switch logo for PLR)">📤 Switch Logo</button>
+                <button type="button" class="btn btn-secondary" id="saveDefaultLogoBtn" style="font-size: 0.68rem; padding: 2px 7px;" title="Upload &amp; save your brand logo as Studio default">⭐ Save as My Default</button>
+                <button type="button" class="btn btn-secondary" id="resetBookLogoBtn" style="font-size: 0.68rem; padding: 2px 7px;" title="Reset back to saved Studio default logo">↺ Reset Default</button>
+                <button type="button" class="btn btn-secondary" id="monogramBookLogoBtn" style="font-size: 0.68rem; padding: 2px 7px;" title="Hide logo and use 2-letter Book Title Monogram">🔤 Monogram</button>
+              </div>
+              <input type="file" id="bookLogoFileInput" accept="image/*" style="display: none;" />
+              <input type="file" id="defaultFmLogoFileInput" accept="image/*" style="display: none;" />
+            </div>
+          </div>
+          <div style="font-size: 0.66rem; color: var(--text-muted); margin-top: 5px; line-height: 1.35;">
+            Uses your saved brand logo by default. When License is <strong>PLR</strong>, exported 3D Flipbooks also unlock an in-book <strong>🏷️ Rebrand / Switch Logo</strong> button!
+          </div>
+
+          <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);">
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; color: var(--text-primary); cursor: pointer;">
+              <input type="checkbox" id="metaWatermarkEnabled" />
+              <span>💧 Watermark 3D Flipbook Pages</span>
+            </label>
+            <input type="text" class="meta-input" id="metaWatermarkText" placeholder="PREVIEW COPY · DO NOT DISTRIBUTE" style="margin-top: 5px; font-size: 0.74rem;" />
+          </div>
+        </div>
+        <div class="meta-field">
+          <label class="meta-label">Book Title</label>
+          <input type="text" class="meta-input" id="metaTitle" placeholder="e.g. The Silent Citadel" />
+        </div>
+        <div class="meta-field">
+          <label class="meta-label">Subtitle</label>
+          <input type="text" class="meta-input" id="metaSubtitle" placeholder="e.g. A Novel of Intrigue" />
+        </div>
+        <div class="meta-field">
+          <label class="meta-label">Author Name</label>
+          <input type="text" class="meta-input" id="metaAuthor" placeholder="e.g. Julian Vance" />
+        </div>
+        <div class="meta-field">
+          <label class="meta-label">Series / Edition</label>
+          <input type="text" class="meta-input" id="metaSeries" placeholder="e.g. Book 1 of the Enigma Series" />
+        </div>
+        <div class="meta-field">
+          <label class="meta-label">Publisher</label>
+          <input type="text" class="meta-input" id="metaPublisher" placeholder="e.g. Your Imprint or Brand" />
+        </div>
+        <div class="meta-field">
+          <label class="meta-label">ISBN / ASIN (Optional)</label>
+          <input type="text" class="meta-input" id="metaIsbn" placeholder="e.g. 978-1-23456-789-0" />
+        </div>
+        <div class="meta-field">
+          <label class="meta-label">Primary Language</label>
+          <select class="meta-select" id="metaLanguage">
+            <option value="en">English (en)</option>
+            <option value="es">Spanish (es)</option>
+            <option value="fr">French (fr)</option>
+            <option value="de">German (de)</option>
+            <option value="it">Italian (it)</option>
+            <option value="pt">Portuguese (pt)</option>
+            <option value="ja">Japanese (ja)</option>
+          </select>
+        </div>
+        <div class="meta-field">
+          <label class="meta-label">Description / Blurb</label>
+          <textarea class="meta-textarea" id="metaDescription" placeholder="Back cover synopsis for Kindle catalog..."></textarea>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. CENTER PANEL: Chapter Editor & Authoring Workspace -->
+    <section class="studio-editor-panel">
+      <!-- Chapter Header Config Bar -->
+      <div class="editor-top-bar">
+        <div class="editor-title-row">
+          <input type="text" class="meta-input" id="chapterNumberInput" placeholder="Header # (optional)" style="width: 130px; font-weight: 600; color: var(--accent-gold); flex-shrink: 0;" title="Optional header kicker above the title (e.g. Chapter 0, Chapter 1, Part I). Leave blank if you only want your custom Chapter Name." />
+          <input type="text" class="chapter-title-input" id="chapterTitleInput" placeholder="✏️ Type Chapter Name here (shown in e-reader Table of Contents)..." title="Click to type the Chapter Name shown in the e-reader Table of Contents" />
+          <button class="btn btn-secondary" id="topBarRenameBtn" type="button" title="Rename this chapter or hide its page header banner" style="font-size: 0.72rem; padding: 0.35rem 0.6rem; color: var(--accent-gold); border-color: var(--accent-gold-border); flex-shrink: 0;">
+            ✎ Rename
+          </button>
+          <select class="chapter-type-badge-select" id="chapterTypeSelect">
+            <optgroup label="Front Matter">
+              <option value="title_page">Front Matter · Title Page</option>
+              <option value="copyright">Front Matter · Copyright</option>
+              <option value="license">Front Matter · Product License (RR/MRR/PLR)</option>
+              <option value="toc">Front Matter · Table of Contents (Hyperlinked)</option>
+              <option value="dedication">Front Matter · Dedication</option>
+              <option value="epigraph">Front Matter · Epigraph</option>
+              <option value="foreword">Front Matter · Foreword</option>
+              <option value="preface">Front Matter · Preface</option>
+              <option value="prologue">Front Matter · Prologue</option>
+              <option value="introduction">Front Matter · Introduction</option>
+            </optgroup>
+            <optgroup label="Manuscript Body">
+              <option value="chapter">Body · Chapter</option>
+              <option value="part_divider">Body · Part / Book Divider</option>
+            </optgroup>
+            <optgroup label="Back Matter">
+              <option value="epilogue">Back Matter · Epilogue</option>
+              <option value="conclusion">Back Matter · Conclusion</option>
+              <option value="afterword">Back Matter · Afterword</option>
+              <option value="appendix">Back Matter · Appendix / Notes</option>
+              <option value="bibliography">Back Matter · Bibliography / Sources</option>
+              <option value="acknowledgments">Back Matter · Acknowledgments</option>
+              <option value="also_by">Back Matter · Also By</option>
+              <option value="about_author">Back Matter · About Author</option>
+            </optgroup>
+          </select>
+          <button class="btn btn-secondary" id="applyTemplateBtn" type="button" title="Insert standard publishing template for this page type" style="font-size: 0.72rem; padding: 0.35rem 0.6rem; flex-shrink: 0;">
+            📋 Template
+          </button>
+          <button class="btn btn-secondary" id="editorAutoSplitBtn" type="button" title="Automatically detect and split chapters from this section" style="font-size: 0.72rem; padding: 0.35rem 0.6rem; color: #f3c46e; border-color: rgba(229,179,88,0.35); flex-shrink: 0;">
+            ⚡ Split
+          </button>
+          <button class="btn btn-secondary" id="topBarDeleteSecBtn" type="button" title="Delete this page / section from your book" style="font-size: 0.72rem; padding: 0.35rem 0.6rem; color: #f87171; border-color: rgba(248,113,113,0.38); background: rgba(239,68,68,0.08); flex-shrink: 0;">
+            🗑️ Delete Page
+          </button>
+        </div>
+
+        <div class="editor-options-row">
+          <div class="editor-checkbox-group">
+            <label class="editor-checkbox-label">
+              <input type="checkbox" id="editorDropCapCheck" checked />
+              <span>Drop Cap</span>
+            </label>
+            <label class="editor-checkbox-label">
+              <input type="checkbox" id="editorTocCheck" checked />
+              <span>Include in TOC</span>
+            </label>
+            <label class="editor-checkbox-label">
+              <input type="checkbox" id="editorPageBreakCheck" checked />
+              <span>Page Break</span>
+            </label>
+            <label class="editor-checkbox-label" title="Show or hide the automatic chapter title heading banner above this section">
+              <input type="checkbox" id="editorShowHeaderCheck" checked />
+              <span>Show Title Header</span>
+            </label>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div id="saveStatusIndicator" style="font-size: 0.72rem; color: #10b981; display: flex; align-items: center; gap: 4px; user-select: none;">
+              <span>●</span> <span>Saved</span>
+            </div>
+            <button class="btn btn-secondary" id="manualSaveBtn" type="button" title="Save changes now (Ctrl+S)" style="font-size: 0.72rem; padding: 3px 9px;">
+              💾 Save
+            </button>
+            <div class="editor-stats-readout" id="chapterStatsReadout">
+              0 words · 0 min read
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formatting Toolbar Ribbon -->
+      <div class="editor-toolbar">
+        <div class="toolbar-group">
+          <button class="tool-btn" id="toolbarUndoBtn" type="button" title="Undo / Step Back (Ctrl+Z)" style="padding: 0.35rem 0.6rem;">↶ Back</button>
+          <button class="tool-btn" id="toolbarRedoBtn" type="button" title="Redo (Ctrl+Y)" style="padding: 0.35rem 0.5rem;">↷</button>
+        </div>
+
+        <div class="toolbar-group">
+          <select id="toolbarFontSelect" class="toolbar-font-select" title="Apply Font Family to selected text or line">
+            <option value="">🔤 Font...</option>
+            <option value="font-cinzel">Cinzel (Display Capitals)</option>
+            <option value="font-garamond">EB Garamond (Classic)</option>
+            <option value="font-serif">Bookerly / Merriweather</option>
+            <option value="font-sans">Inter / Clean Sans</option>
+            <option value="font-mono">Monospace / Code</option>
+            <option value="clear-font">↺ Default Book Font</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group">
+          <button class="tool-btn" data-cmd="bold" title="Bold (Ctrl+B)"><strong>B</strong></button>
+          <button class="tool-btn" data-cmd="italic" title="Italic (Ctrl+I)"><em>I</em></button>
+          <button class="tool-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+          <button class="tool-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+        </div>
+
+        <div class="toolbar-group">
+          <button class="tool-btn" data-cmd="formatBlock" data-val="H1" title="Display Heading 1 (Cinzel / Major Heading)">H1</button>
+          <button class="tool-btn" data-cmd="formatBlock" data-val="H2" title="Heading 2 (Sub-section)">H2</button>
+          <button class="tool-btn" data-cmd="formatBlock" data-val="H3" title="Heading 3">H3</button>
+          <button class="tool-btn" data-cmd="formatBlock" data-val="P" title="Normal Paragraph">¶</button>
+        </div>
+
+        <div class="toolbar-group">
+          <button class="tool-btn" data-cmd="justifyLeft" title="Align Left">⬅</button>
+          <button class="tool-btn" data-cmd="justifyCenter" title="Align Center">⬌</button>
+          <button class="tool-btn" data-cmd="justifyRight" title="Align Right">➡</button>
+        </div>
+
+        <div class="toolbar-group">
+          <button class="tool-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Blockquote">” Quote</button>
+          <button class="tool-btn" data-cmd="insertUnorderedList" title="Bullet List">• List</button>
+          <button class="tool-btn" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+        </div>
+
+        <!-- Ornaments & Scene Breaks -->
+        <div class="toolbar-group">
+          <span style="font-size: 0.68rem; color: var(--text-dim); margin-right: 4px;">BREAK:</span>
+          <button class="tool-btn" data-insert="flourish_leaf" title="Insert Floral Flourish">❦</button>
+          <button class="tool-btn" data-insert="flourish_stars" title="Insert Triple Stars">✦✦✦</button>
+          <button class="tool-btn" data-insert="flourish_diamonds" title="Insert Triple Diamonds">❖❖❖</button>
+          <button class="tool-btn" data-insert="flourish_asterisks" title="Insert Asterisks">* * *</button>
+          <button class="tool-btn" data-insert="flourish_rule" title="Insert Hairline Rule">───</button>
+        </div>
+
+        <!-- Non-Fiction Callouts -->
+        <div class="toolbar-group">
+          <span style="font-size: 0.68rem; color: var(--text-dim); margin-right: 4px;">CALLOUT:</span>
+          <button class="tool-btn" data-insert="callout_takeaway" title="Insert Core Takeaway Callout">💡 Takeaway</button>
+          <button class="tool-btn" data-insert="callout_tip" title="Insert Pro-Tip Box">⚡ Tip</button>
+          <button class="tool-btn" data-insert="callout_warning" title="Insert Caution Box">⚠️ Note</button>
+        </div>
+
+        <!-- Split Chapter at Cursor & Images -->
+        <div class="toolbar-group">
+          <button class="tool-btn" id="splitAtCursorBtn" type="button" title="Place cursor where a new chapter begins, then click here to break it into its own named e-reader chapter!" style="color: #60a5fa; border-color: rgba(96, 165, 250, 0.35); background: rgba(59, 130, 246, 0.12); padding: 0.35rem 0.65rem;">
+            ✂️ New Chapter Here
+          </button>
+          <button class="tool-btn" id="openImageModalBtn" type="button" title="Insert Illustration, Photo, Diagram, or Plate (or drag & drop onto page)" style="color: var(--accent-gold); border-color: var(--accent-gold-border); background: var(--accent-gold-subtle); padding: 0.35rem 0.65rem;">
+            🖼️ Image
+          </button>
+          <button class="tool-btn" id="openVideoModalBtn" type="button" title="Embed Google Drive, YouTube, Vimeo, or MP4 Video" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); padding: 0.35rem 0.65rem;">
+            🎬 Video
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <button class="tool-btn" data-cmd="removeFormat" title="Clear Formatting">✕ Clean</button>
+        </div>
+      </div>
+
+      <!-- Contextual Selected-Image Controls Bar -->
+      <div class="editor-image-bar hidden" id="editorImageBar">
+        <span id="editorImageBarLabel">🖼️ <strong>Selected Illustration:</strong></span>
+        <div class="editor-image-bar-actions">
+          <button type="button" class="img-ctrl-btn" data-img-size="img-size-small">Small (45%)</button>
+          <button type="button" class="img-ctrl-btn" data-img-size="img-size-medium">Medium (75%)</button>
+          <button type="button" class="img-ctrl-btn" data-img-size="img-size-full">Full Width (100%)</button>
+          <button type="button" class="img-ctrl-btn" id="editSelectedImageCaptionBtn">✏️ Caption / Alt</button>
+          <button type="button" class="img-ctrl-btn danger" id="deleteSelectedImageBtn">🗑️ Remove</button>
+        </div>
+      </div>
+
+      <!-- Paper Editing Surface -->
+      <div class="editor-canvas-container">
+        <div class="editor-paper" id="editorPaper" contenteditable="true" spellcheck="true">
+          <p>Begin drafting or paste your chapter here...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RIGHT PANEL: Live Device Previewer & KDP Inspector -->
+    <aside class="studio-preview-panel">
+      <!-- Preview Controls -->
+      <div class="preview-top-controls">
+        <div class="device-tab-row">
+          <div class="device-tabs">
+            <button class="device-tab-btn active" data-device="kindle">
+              <span>Kindle</span>
+            </button>
+            <button class="device-tab-btn" data-device="ipad">
+              <span>iPad</span>
+            </button>
+            <button class="device-tab-btn" data-device="phone">
+              <span>Mobile</span>
+            </button>
+          </div>
+
+          <button class="btn btn-secondary" style="font-size: 0.72rem; padding: 3px 8px;" id="previewCoverToggle">
+            👁 View Cover
+          </button>
+        </div>
+
+        <div class="preview-styling-row">
+          <!-- Typography Theme -->
+          <select class="style-select-compact" id="previewThemeSelect" title="Kindle & E-Reader Typography Theme">
+            <option value="theme-bookerly">Bookerly (Amazon Serif)</option>
+            <option value="theme-garamond">Heritage Garamond</option>
+            <option value="theme-ember">Modern Ember (Sans)</option>
+            <option value="theme-fantasy">Cinematic Fantasy</option>
+            <option value="theme-nonfiction">Executive Non-Fiction</option>
+          </select>
+
+          <!-- Paragraph Style -->
+          <select class="style-select-compact" id="previewParaSelect" title="Paragraph Layout">
+            <option value="style-indented">Fiction Indented</option>
+            <option value="style-block">Non-Fiction Block</option>
+          </select>
+
+          <!-- Color Mode Swatches -->
+          <div class="color-mode-pills" title="Display Mode">
+            <button class="color-mode-btn mode-swatch-warm active" data-mode="mode-warm" title="Warm E-ink Paper"></button>
+            <button class="color-mode-btn mode-swatch-sepia" data-mode="mode-sepia" title="Classic Sepia"></button>
+            <button class="color-mode-btn mode-swatch-light" data-mode="mode-light" title="Pure White"></button>
+            <button class="color-mode-btn mode-swatch-dark" data-mode="mode-dark" title="Dark Mode"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Device Viewport Arena -->
+      <div class="preview-viewport-container">
+        <!-- Kindle Paperwhite Bezel Mockup -->
+        <div class="device-mockup-kindle" id="deviceContainer">
+          <div class="device-screen-frame">
+            <div class="mockup-status-bar">
+              <span id="mockupTime">10:42 AM</span>
+              <span id="mockupDeviceName">Kindle Paperwhite</span>
+              <span>🔋 94%</span>
+            </div>
+            
+            <iframe id="deviceIframe" class="device-content-iframe"></iframe>
+
+            <div class="mockup-page-footer">
+              <span id="mockupFooterTitle">Chapter I</span>
+              <span id="mockupFooterProgress">24%</span>
+            </div>
+          </div>
+          <div class="kindle-logo-badge">kindle</div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ========================================================================
+       Modal 0: Start New Book
+       ======================================================================== -->
+  <div class="modal-overlay" id="newBookModal">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title">✨ Start a New Book</div>
+        <button class="modal-close-btn" id="closeNewBookModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem;">
+          Start fresh with your own title and author name. You can write from scratch, paste text, or import a Word file.
+        </div>
+
+        <div class="meta-field">
+          <label class="meta-label">Book Title</label>
+          <input type="text" class="meta-input" id="newBookTitleInput" placeholder="e.g. Echoes of the Horizon" value="" />
+        </div>
+
+        <div class="meta-field">
+          <label class="meta-label">Author Name</label>
+          <input type="text" class="meta-input" id="newBookAuthorInput" placeholder="e.g. Your Name" value="" />
+        </div>
+
+        <div class="meta-field">
+          <label class="meta-label">Subtitle (Optional)</label>
+          <input type="text" class="meta-input" id="newBookSubtitleInput" placeholder="e.g. A Novel / A Guide / A Memoir" />
+        </div>
+
+        <div class="meta-field">
+          <label class="meta-label">Chapter Numbering</label>
+          <select class="meta-select" id="newBookNumberingSelect">
+            <option value="chapter_1">Chapter 1, Chapter 2, Chapter 3... (Standard)</option>
+            <option value="chapter_0">Start at Chapter 0 (Chapter 0, Chapter 1...)</option>
+            <option value="roman">Roman Numerals (Chapter I, Chapter II...)</option>
+            <option value="number_only">Numbers Only (1, 2, 3...)</option>
+            <option value="unnumbered">Unnumbered Sections (No "Chapter X" header)</option>
+          </select>
+        </div>
+
+        <div class="meta-field">
+          <label class="meta-label">📜 Digital Product License (Printed Inside Book)</label>
+          <select class="meta-select" id="newBookLicenseSelect">
+            <option value="none">Standard Book Copyright (No RR/MRR/PLR Matrix)</option>
+            <option value="personal" selected>🔒 Personal Use Only</option>
+            <option value="rr">💼 Resell Rights (RR)</option>
+            <option value="mrr">🚀 Master Resell Rights (MRR)</option>
+            <option value="plr">🏷️ Private Label Rights (PLR)</option>
+            <option value="plr_pass">🏷️ PLR + Pass Resell Rights Allowed</option>
+          </select>
+        </div>
+
+        <div class="meta-field">
+          <label class="meta-label">Include Front &amp; Back Matter Pages (Optional — Add/Remove Anytime)</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: 0.25rem; padding: 0.65rem; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); font-size: 0.8rem;">
+            <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+              <input type="checkbox" id="nbCheckTitleCopy" checked />
+              <span>🏛️ Title Page</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+              <input type="checkbox" id="nbCheckToc" checked />
+              <span>📑 Table of Contents (Linked)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+              <input type="checkbox" id="nbCheckPreface" />
+              <span>🖋️ Preface</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+              <input type="checkbox" id="nbCheckIntro" />
+              <span>📝 Introduction</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+              <input type="checkbox" id="nbCheckPrologue" />
+              <span>🕯️ Prologue</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+              <input type="checkbox" id="nbCheckEpilogue" />
+              <span>🎭 Epilogue</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+              <input type="checkbox" id="nbCheckAuthor" checked />
+              <span>👤 About the Author</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="meta-field">
+          <label class="meta-label">Typography &amp; Starter Preset</label>
+          <div style="display: flex; gap: 0.45rem; margin-top: 0.2rem; flex-wrap: wrap;">
+            <label style="flex: 1; min-width: 135px; display: flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 0.5rem; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+              <input type="radio" name="newBookTemplate" value="standard_novel" checked />
+              <div>
+                <div style="font-weight: 600; font-size: 0.8rem;">Literary / Fiction</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Bookerly · Indented</div>
+              </div>
+            </label>
+            <label style="flex: 1; min-width: 135px; display: flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 0.5rem; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+              <input type="radio" name="newBookTemplate" value="nonfiction" />
+              <div>
+                <div style="font-weight: 600; font-size: 0.8rem;">Non-Fiction</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">Editorial · Block</div>
+              </div>
+            </label>
+            <label style="flex: 1; min-width: 135px; display: flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 0.5rem; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+              <input type="radio" name="newBookTemplate" value="blank" />
+              <div>
+                <div style="font-weight: 600; font-size: 0.8rem;">Blank Slate</div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">1 Clean Empty Chapter</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: 0.8rem; display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 0.78rem; color: var(--text-dim);">Already have a manuscript?</span>
+          <button class="btn btn-secondary" type="button" style="font-size: 0.75rem; padding: 3px 8px;" onclick="document.getElementById('newBookModal').classList.remove('active'); document.getElementById('openImportBtn').click();">
+            📥 Import Word / PDF / Markdown
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button class="btn btn-secondary" id="quickEmptyBookBtn" type="button" title="Immediately clear out the current book and reset to 1 empty chapter" style="color: #f87171; border-color: rgba(248, 113, 113, 0.35); font-size: 0.76rem;">
+          🗑️ Clear &amp; Empty Book
+        </button>
+        <div style="display: flex; gap: 0.55rem; align-items: center;">
+          <button class="btn btn-secondary" id="cancelNewBookModalBtn" type="button">Cancel</button>
+          <button class="btn btn-gold" id="confirmNewBookBtn" type="button">Create Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal 1: Cover Studio (Upload & Canvas Designer)
+       ======================================================================== -->
+  <div class="modal-overlay" id="coverModal">
+    <div class="modal-dialog" style="max-width: 640px; width: 100%;">
+      <div class="modal-header">
+        <div class="modal-title">🎨 Book Cover Studio</div>
+        <button class="modal-close-btn" id="closeCoverModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Two Column: Preview vs Action -->
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start;">
+          
+          <!-- Left: Cover Preview -->
+          <div style="width: 180px; flex-shrink: 0; text-align: center;">
+            <img id="modalCoverPreviewImg" src="assets/default_cover.jpg" alt="Cover Preview" style="width: 100%; height: 270px; object-fit: cover; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); border: 1px solid var(--border-focus);" />
+            <div id="modalCoverStatusText" style="margin-top: 0.6rem; text-align: center;"></div>
+          </div>
+
+          <!-- Right: Controls -->
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.25rem;">
+
+            <!-- Option 1: Upload Custom Image -->
+            <div>
+              <div style="font-weight: 600; font-size: 0.88rem; margin-bottom: 0.4rem;">Option 1: Upload Your Own Cover Image</div>
+              <div class="file-dropzone" id="coverDropzone" style="padding: 1rem;">
+                <div class="dropzone-icon" style="font-size: 1.3rem;">🖼️</div>
+                <div class="dropzone-title" style="font-size: 0.82rem;">Click or drop image (JPG / PNG)</div>
+                <div class="dropzone-subtitle" style="font-size: 0.7rem;">Amazon recommends 1600 × 2560 px (1.6:1 aspect ratio)</div>
+              </div>
+              <input type="file" id="coverFileInput" accept="image/jpeg,image/png" style="display: none;" />
+            </div>
+
+            <!-- Option 2: Built-in Typographic Generator -->
+            <div style="border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
+              <div style="font-weight: 600; font-size: 0.88rem; margin-bottom: 0.4rem;">Option 2: Generate High-Res Typographic Cover (1600 × 2400)</div>
+              <div style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+                Instant typographic cover generated from your book title, author, and series metadata.
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <select class="meta-select" id="designerStyleSelect" style="flex: 1; min-width: 180px;">
+                  <option value="obsidian_gold">Obsidian & Gold Foil (Fantasy / Mystery)</option>
+                  <option value="midnight_sapphire">Midnight Sapphire (Sci-Fi / Thriller)</option>
+                  <option value="crimson_mystery">Crimson Mystery (Horror / Romance)</option>
+                  <option value="vintage_parchment">Vintage Parchment (Historical / Literary)</option>
+                  <option value="emerald_legacy">Emerald Legacy (Epic / Drama)</option>
+                  <option value="modern_monochrome">Modern Executive (Business / Non-Fiction)</option>
+                </select>
+                <button class="btn btn-gold" id="generateCoverBtn" style="flex-shrink: 0;">
+                  Generate
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button class="btn btn-secondary" type="button" onclick="PressCraftApp.removeCover()" style="color: #f87171; border-color: rgba(248, 113, 113, 0.3);">
+          🗑️ Remove Cover
+        </button>
+        <button class="btn btn-secondary" type="button" onclick="document.getElementById('coverModal').classList.remove('active')">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal 2: Document Import
+       ======================================================================== -->
+  <div class="modal-overlay" id="importModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">📥 Import Manuscript</div>
+        <button class="modal-close-btn" id="closeImportModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="file-dropzone" id="importDropzone">
+          <div class="dropzone-icon">📄</div>
+          <div class="dropzone-title">Drop Word (.docx), PDF (.pdf), Images (.png / .jpg), Markdown (.md), or Text (.txt) here</div>
+          <div class="dropzone-subtitle">Mix &amp; match chapters, PDF pages, and image plates into one 3D page-turning book</div>
+        </div>
+        <input type="file" id="importFileInput" accept=".docx,.pdf,.png,.jpg,.jpeg,.webp,.gif,.md,.markdown,.txt" multiple style="display: none;" />
+
+        <div style="margin-top: 0.75rem; margin-bottom: 0.5rem;">
+          <label class="meta-label" for="importSplitModeSelect" style="margin-bottom: 0.3rem; display: block;">Chapter Auto-Detection:</label>
+          <select id="importSplitModeSelect" class="meta-select" style="width: 100%;">
+            <option value="none">🚫 Off — Import as 1 Single Section (Preserve Layout, No Auto-Split)</option>
+            <option value="chapters_only" selected>📖 Strict — Only "Chapter X", "Part X", Preface &amp; Epilogue</option>
+            <option value="h1_only">📑 Top Headings Only (H1 / # Heading)</option>
+            <option value="smart">🌟 All Major Headings (H1, Chapters &amp; ALL-CAPS)</option>
+          </select>
+        </div>
+
+        <div id="importPreviewBox" class="hidden"></div>
+
+        <div style="display: flex; gap: 1.5rem; font-size: 0.82rem; margin-top: 0.5rem;">
+          <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+            <input type="radio" name="importMode" value="replace" checked />
+            <span>Replace current project</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+            <input type="radio" name="importMode" value="append" />
+            <span>Append to end of current book</span>
+          </label>
+        </div>
+
+        <label style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; margin-top: 0.65rem; padding: 0.5rem 0.65rem; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: var(--radius-sm); cursor: pointer; color: #e2e8f0;">
+          <input type="checkbox" id="importAutoTocCheck" checked />
+          <span>📑 <strong>Include Hyperlinked Table of Contents Page</strong> (auto-links imported TOC or adds one to Front Matter)</span>
+        </label>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="document.getElementById('importModal').classList.remove('active')">
+          Cancel
+        </button>
+        <button class="btn btn-gold" id="executeImportBtn" disabled>
+          Import Sections
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal 2B: Split / Merge Chapters Engine
+       ======================================================================== -->
+  <div class="modal-overlay" id="autoSplitModal">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header">
+        <div class="modal-title">⚡ Split or Merge Chapters</div>
+        <button class="modal-close-btn" id="closeAutoSplitModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.8rem; line-height: 1.45;">
+          Turn off over-splitting by merging sections back into one clean Part/Chapter, or split text using strict chapter rules.
+        </p>
+
+        <div style="display: flex; gap: 0.6rem; margin-bottom: 0.8rem; align-items: center;">
+          <label style="font-size: 0.8rem; color: #cbd5e1; font-weight: 600; white-space: nowrap;">Action / Mode:</label>
+          <select id="autoSplitModeSelect" class="meta-input" style="padding: 6px 8px; font-size: 0.8rem; flex: 1;">
+            <option value="merge_body">🔗 Turn Off Auto-Split — Merge Chapters Back into 1 Section</option>
+            <option value="chapters_only">📖 Strict Chapters Only ("Chapter 1", "Part I", Preface, Epilogue)</option>
+            <option value="h1_only">📑 Top Headings Only (H1 / # Heading)</option>
+            <option value="all_caps">🏷️ ALL-CAPS Lines Only (e.g. "PREFACE", "THE WATCHERS")</option>
+            <option value="markdown">📑 Markdown Headings (# Chapter, ## Section)</option>
+            <option value="smart">🌟 Smart Auto-Detect (H1 + Chapters + ALL-CAPS)</option>
+            <option value="custom">🔤 Custom Word / Marker</option>
+          </select>
+        </div>
+
+        <div id="autoSplitMergeOptionsRow" class="hidden" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 6px; padding: 0.65rem; margin-bottom: 0.8rem;">
+          <div style="display: grid; grid-template-columns: 1.5fr 0.75fr 0.75fr; gap: 0.5rem; align-items: end;">
+            <div>
+              <label class="meta-label" style="font-size: 0.72rem;">Merged Section Title</label>
+              <input type="text" id="mergeTargetTitleInput" class="meta-input" value="Part One" style="font-size: 0.8rem; padding: 4px 8px;" />
+            </div>
+            <div>
+              <label class="meta-label" style="font-size: 0.72rem;">From Ch #</label>
+              <input type="number" id="mergeFromIdxInput" class="meta-input" min="1" value="1" style="font-size: 0.8rem; padding: 4px 8px;" />
+            </div>
+            <div>
+              <label class="meta-label" style="font-size: 0.72rem;">To Ch #</label>
+              <input type="number" id="mergeToIdxInput" class="meta-input" min="1" value="999" style="font-size: 0.8rem; padding: 4px 8px;" />
+            </div>
+          </div>
+          <div style="font-size: 0.73rem; color: #94a3b8; margin-top: 0.4rem;">
+            Combines the selected Manuscript Chapters in order into <strong>1 single section</strong> (keeping your Front Matter &amp; Back Matter untouched, and preserving headings inside the text).
+          </div>
+        </div>
+
+        <div id="autoSplitCustomInputRow" class="hidden" style="margin-bottom: 0.8rem;">
+          <input type="text" id="autoSplitCustomKeyword" class="meta-input" placeholder="e.g. Chapter, Part, Book, or ***" style="font-size: 0.8rem;" />
+        </div>
+
+        <div id="autoSplitPreviewSummary" style="font-size: 0.82rem; font-weight: 600; color: #f3c46e; margin-bottom: 0.4rem;">
+          Scanning text...
+        </div>
+
+        <div id="autoSplitPreviewList" style="max-height: 220px; overflow-y: auto; background: #0f1218; border: 1px solid #232834; border-radius: 6px; padding: 0.6rem; font-size: 0.8rem;">
+        </div>
+
+        <div id="autoSplitScopeRow" style="margin-top: 0.8rem; display: flex; gap: 1.2rem; font-size: 0.8rem; color: #94a3b8;">
+          <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer;">
+            <input type="radio" name="autoSplitScope" value="current" checked />
+            <span>Split active section only</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer;">
+            <input type="radio" name="autoSplitScope" value="all" />
+            <span>Re-scan entire book content</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelAutoSplitBtn">Cancel</button>
+        <button class="btn btn-gold" id="executeAutoSplitBtn">✓ Apply Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal 3: Pre-Flight KDP & EPUB 3 Validator
+       ======================================================================== -->
+  <div class="modal-overlay" id="preflightModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">✓ Amazon KDP & EPUB 3 Pre-Flight Validator</div>
+        <button class="modal-close-btn" id="closePreflightModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+          Verifying your manuscript against Amazon Kindle Direct Publishing (KDP) specifications and the IDPF EPUB 3.0 standard.
+        </div>
+
+        <div id="preflightList" style="display: flex; flex-direction: column; gap: 0.6rem;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="document.getElementById('preflightModal').classList.remove('active')">
+          Close
+        </button>
+        <button class="btn btn-gold" onclick="document.getElementById('preflightModal').classList.remove('active'); document.getElementById('exportEpubBtn').click();">
+          Export EPUB 3 Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal 4: Insert / Edit Book Illustration & Image
+       ======================================================================== -->
+  <div class="modal-overlay" id="imageModal">
+    <div class="modal-dialog" style="max-width: 540px;">
+      <div class="modal-header">
+        <div class="modal-title">🖼️ Insert Book Illustration / Image</div>
+        <button class="modal-close-btn" id="closeImageModalBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="file-dropzone" id="chapterImageDropzone" style="padding: 1.4rem 1rem;">
+          <div class="dropzone-icon" style="font-size: 1.6rem;">🖼️</div>
+          <div class="dropzone-title" style="font-size: 0.88rem;">Click or drag &amp; drop image(s) here (JPG, PNG, WEBP, GIF, SVG)</div>
+          <div class="dropzone-subtitle" style="font-size: 0.74rem;">Automatically embedded into <code>OEBPS/images/</code> &amp; manifested for Amazon KDP / EPUB 3</div>
+        </div>
+        <input type="file" id="chapterImageFileInput" accept="image/*" multiple style="display: none;" />
+
+        <div id="chapterImagePreviewWrap" class="hidden" style="text-align: center; background: var(--bg-app); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.75rem;">
+          <img id="chapterImagePreviewEl" src="" alt="Preview" style="max-height: 180px; max-width: 100%; border-radius: 4px; margin: 0 auto; display: block;" />
+          <div id="chapterImageInfoText" style="font-size: 0.74rem; color: var(--text-muted); margin-top: 0.4rem;"></div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="meta-field" style="margin-bottom: 0;">
+            <label class="meta-label">Display Size on Page</label>
+            <select class="meta-select" id="chapterImageSizeSelect">
+              <option value="img-size-full">Full Width Plate (100%)</option>
+              <option value="img-size-medium" selected>Medium Centered (75%)</option>
+              <option value="img-size-small">Small / Vignette (45%)</option>
+            </select>
+          </div>
+          <div class="meta-field" style="margin-bottom: 0;">
+            <label class="meta-label">Alt Text (KDP Accessibility)</label>
+            <input type="text" class="meta-input" id="chapterImageAltInput" placeholder="e.g. Map of Qumran Caves" />
+          </div>
+        </div>
+
+        <div class="meta-field" style="margin-bottom: 0;">
+          <label class="meta-label">Figure Caption (Optional — shown in italics below image)</label>
+          <input type="text" class="meta-input" id="chapterImageCaptionInput" placeholder="e.g. Figure 1: Fragment 4Q201 from Cave 4, Qumran." />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelImageModalBtn" type="button">Cancel</button>
+        <button class="btn btn-gold" id="confirmInsertImageBtn" type="button" disabled>Insert into Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Modal 5: Rename Chapter / Custom Input Dialog (Electron-Safe)
+       ======================================================================== -->
+  <div class="modal-overlay" id="promptModal">
+    <div class="modal-dialog" style="max-width: 460px;">
+      <div class="modal-header">
+        <div class="modal-title" id="promptModalTitle">✎ Rename Chapter</div>
+        <button class="modal-close-btn" id="closePromptModalBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body" style="gap: 0.9rem;">
+        <div class="meta-field" style="margin-bottom: 0;">
+          <label class="meta-label" id="promptPrimaryLabel" for="promptPrimaryInput">Chapter Name (shown in Table of Contents)</label>
+          <input type="text" class="meta-input" id="promptPrimaryInput" placeholder="e.g. The Hidden Scroll" style="font-size: 0.95rem; font-weight: 600; padding: 0.6rem 0.75rem;" />
+        </div>
+
+        <div class="meta-field hidden" id="promptSecondaryRow" style="margin-bottom: 0;">
+          <label class="meta-label" id="promptSecondaryLabel" for="promptSecondaryInput">Header # Above Title (Optional)</label>
+          <input type="text" class="meta-input" id="promptSecondaryInput" placeholder="e.g. Chapter 1, Part I, or leave blank" style="color: var(--accent-gold); font-weight: 600;" />
+          <div id="promptSecondaryHint" style="font-size: 0.73rem; color: var(--text-muted); margin-top: 0.2rem;">
+            Leave blank if you only want your custom Chapter Name without "Chapter 1" above it.
+          </div>
+        </div>
+
+        <div class="meta-field hidden" id="promptShowHeaderRow" style="margin-bottom: 0; padding: 0.6rem 0.75rem; background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--text-main);">
+            <input type="checkbox" id="promptShowHeaderCheck" checked style="accent-color: var(--accent-gold);" />
+            <span>Show automatic title banner at top of Kindle page</span>
+          </label>
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; padding-left: 1.35rem;">
+            Uncheck this if your imported page text already starts with its own heading (like "Preface").
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelPromptModalBtn" type="button">Cancel</button>
+        <button class="btn btn-gold" id="confirmPromptModalBtn" type="button">Save Name</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========================================================================
+       JavaScript Bundles
+       ======================================================================== -->
+  <script src="libs/jszip.min.js"></script>
+  <script src="libs/mammoth.browser.min.js"></script>
+  <script src="libs/marked.min.js"></script>
+
+  <!-- Application Logic -->
+  <script src="js/state.js?v=20261214a"></script>
+  <script src="js/cover-generator.js?v=20261213b"></script>
+  <script src="js/importer.js?v=20261213b"></script>
+  <script src="js/epub-generator.js?v=20261213b"></script>
+  <script src="js/html-book-generator.js?v=20261213b"></script>
+  <script src="js/editor.js?v=20261213b"></script>
+  <script src="js/preview.js?v=20261213b"></script>
+  <script src="js/app.js?v=20261213b"></script>
+  <script src="js/license-gate.js?v=20261216b"></script>
+
+</body>
+</html>
