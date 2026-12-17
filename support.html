@@ -87,10 +87,7 @@
       <div class="success" id="successMsg">Thanks — your message was sent. We’ll reply to your email within 24 hours.</div>
       <div class="error" id="errorMsg">Something went wrong. Please try again or email support@7layer.studio directly.</div>
 
-      <form id="supportForm" action="https://formsubmit.co/support@7layer.studio" method="POST">
-        <input type="hidden" name="_subject" value="PressCraft Support Request" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
+      <form id="supportForm">
         <input type="text" name="_honey" style="display:none" />
 
         <label for="name">Name <span class="req">*</span></label>
@@ -131,5 +128,51 @@
     </div>
   </footer>
   <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+
+  <script>
+    document.getElementById('supportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('submitBtn');
+      const success = document.getElementById('successMsg');
+      const error = document.getElementById('errorMsg');
+      success.style.display = 'none';
+      error.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      const payload = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        product: form.product.value,
+        subject: form.subject.value.trim(),
+        message: form.message.value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/support', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          success.style.display = 'block';
+          form.reset();
+          form.product.value = 'PressCraft Publishing Studio';
+        } else {
+          error.textContent = data.error || 'Something went wrong. Please try again or email support@7layer.studio directly.';
+          error.style.display = 'block';
+        }
+      } catch {
+        error.textContent = 'Could not reach the server. Please try again or email support@7layer.studio directly.';
+        error.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message →';
+      }
+    });
+  </script>
+
 </body>
 </html>

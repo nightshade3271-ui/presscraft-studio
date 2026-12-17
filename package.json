@@ -1,0 +1,14 @@
+{
+  "name": "presscraft-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PressCraft Publishing Studio — Browser-based EPUB 3 & 3D Interactive Book Studio with Stripe Lifetime Licensing",
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "nodemailer": "^6.9.16"
+  }
+}
+
