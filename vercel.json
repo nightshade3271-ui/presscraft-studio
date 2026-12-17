@@ -3,6 +3,7 @@
     {"source": "/studio", "destination": "/studio.html"},
     {"source": "/privacy", "destination": "/privacy.html"},
     {"source": "/terms", "destination": "/terms.html"},
-    {"source": "/support", "destination": "/support.html"}
+    {"source": "/support", "destination": "/support.html"},
+    {"source": "/disclaimer", "destination": "/disclaimer.html"}
   ]
 }
